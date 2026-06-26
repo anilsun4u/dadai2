@@ -1,0 +1,23 @@
+trigger:
+- main
+
+pool:
+  vmImage: 'ubuntu-latest'
+
+steps:
+- task: AzureCLI@2
+  inputs:
+    azureSubscription: 'ancxa_test_sbc'   # Service connection name in Azure DevOps
+    scriptType: 'bash'
+    scriptLocation: 'inlineScript'
+    inlineScript: |
+      # Login is handled automatically by the service connection
+      az group create --name ANCXA_TEST_RSG --location eastus
+
+      az vm create \
+        --resource-group ANCXA_TEST_RSG \
+        --name ancxaVM01 \
+        --image UbuntuLTS \
+        --admin-username azureuser \
+        --generate-ssh-keys
+
